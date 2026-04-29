@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Background Animation */
+    body {
+      background: linear-gradient(270deg, #3b82f6, #9333ea, #06b6d4);
+      background-size: 600% 600%;
+      animation: gradientMove 10s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Glass Effect */
+    .glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Input Focus Glow */
+    input:focus {
+      outline: none;
+      box-shadow: 0 0 10px #3b82f6;
+      border-color: #3b82f6;
+    }
+
+    /* Button Glow Animation */
+    .btn-glow {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-glow::before {
+      content: "";
+      position: absolute;
+      width: 300%;
+      height: 300%;
+      top: -100%;
+      left: -100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+      );
+      transform: rotate(25deg);
+      transition: 0.5s;
+    }
+
+    .btn-glow:hover::before {
+      top: 100%;
+      left: 100%;
+    }
+
+    /* Fade In Animation */
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body class="flex justify-center items-center h-screen">
+
+<div class="glass p-8 rounded-2xl shadow-2xl w-80 fade-in">
+
+  <h2 class="text-2xl text-white font-bold mb-6 text-center">
+    🔐 School Login
+  </h2>
+
+  <input id="email" placeholder="Email"
+    class="p-3 w-full mb-4 rounded-lg border border-gray-300 transition duration-300">
+
+  <input id="password" type="password" placeholder="Password"
+    class="p-3 w-full mb-4 rounded-lg border border-gray-300 transition duration-300">
+
+  <button onclick="login()"
+    class="btn-glow bg-blue-600 hover:bg-blue-700 text-white w-full p-3 rounded-lg font-semibold transition duration-300">
+    Login
+  </button>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+
+<script src="firebase.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

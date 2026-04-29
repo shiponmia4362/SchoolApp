@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Animated Background */
+    body {
+      background: linear-gradient(270deg, #3b82f6, #9333ea, #06b6d4);
+      background-size: 600% 600%;
+      animation: bgMove 10s ease infinite;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Glass Effect */
+    .glass {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Input Focus */
+    input:focus {
+      outline: none;
+      box-shadow: 0 0 10px #3b82f6;
+      border-color: #3b82f6;
+    }
+
+    /* Button Glow */
+    .btn-glow {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-glow::before {
+      content: "";
+      position: absolute;
+      width: 300%;
+      height: 300%;
+      top: -100%;
+      left: -100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.5),
+        transparent
+      );
+      transform: rotate(25deg);
+      transition: 0.5s;
+    }
+
+    .btn-glow:hover::before {
+      top: 100%;
+      left: 100%;
+    }
+
+    /* Fade Animation */
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body class="p-6 text-white">
+
+<div class="flex gap-6">
+
+  <!-- Sidebar -->
+  <div class="glass w-64 min-h-screen p-5 rounded-2xl shadow-xl fade-in">
+    <h2 class="text-2xl font-bold mb-6">🏫 School App</h2>
+
+    <ul class="space-y-3">
+      <li class="hover:text-yellow-300 cursor-pointer">Dashboard</li>
+      <li class="hover:text-yellow-300 cursor-pointer">Students</li>
+      <li class="hover:text-yellow-300 cursor-pointer">Fees</li>
+      <li class="hover:text-yellow-300 cursor-pointer">Results</li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 fade-in">
+
+    <h1 class="text-3xl font-bold mb-6">Admin Panel</h1>
+
+    <!-- Add Student Card -->
+    <div class="glass p-6 rounded-2xl shadow-xl mb-6">
+
+      <h2 class="text-xl mb-4">➕ Add Student</h2>
+
+      <input id="name" placeholder="Student Name"
+        class="p-3 w-full mb-3 rounded-lg border border-gray-300 text-black">
+
+      <input id="class" placeholder="Class"
+        class="p-3 w-full mb-3 rounded-lg border border-gray-300 text-black">
+
+      <button onclick="addStudent()"
+        class="btn-glow bg-green-600 hover:bg-green-700 w-full p-3 rounded-lg font-semibold">
+        Add Student
+      </button>
+
+    </div>
+
+    <!-- Info Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+      <div class="glass p-4 rounded-xl text-center shadow">
+        <h3 class="text-lg">👨‍🎓 Students</h3>
+        <p class="text-2xl font-bold">0</p>
+      </div>
+
+      <div class="glass p-4 rounded-xl text-center shadow">
+        <h3 class="text-lg">💰 Fees</h3>
+        <p class="text-2xl font-bold">0</p>
+      </div>
+
+      <div class="glass p-4 rounded-xl text-center shadow">
+        <h3 class="text-lg">📊 Results</h3>
+        <p class="text-2xl font-bold">0</p>
+      </div>
+
+      <div class="glass p-4 rounded-xl text-center shadow">
+        <h3 class="text-lg">📅 Attendance</h3>
+        <p class="text-2xl font-bold">0</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+<script src="firebase.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
